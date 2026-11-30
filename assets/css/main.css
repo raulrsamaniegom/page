@@ -905,7 +905,8 @@ h1, h2, h3 { margin: 0; font-weight: 650; }
   .vids { grid-template-columns: repeat(6, 1fr); align-items: start; }
   .vid { grid-column: span 3; }
   .vid.is-vert { grid-column: span 2; }
-  .vid:first-child { grid-column: 1 / -1; }
+  .vid:first-child, .vid.is-full { grid-column: 1 / -1; }
+  .vid.is-wide { grid-column: span 4; align-self: center; }
 }
 
 /* Siguiente servicio */
