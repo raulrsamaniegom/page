@@ -24,9 +24,9 @@ npm run preview   # sirve dist/ en http://localhost:4321
 |---|---|
 | **Vercel** | Importa el repositorio. Framework: Astro. Las redirecciones están en `vercel.json`. |
 | **Cloudflare Pages / Netlify** | Comando `npm run build`, carpeta de salida `dist`. Las redirecciones están en `public/_redirects`. |
-| **GitHub Pages** | Si se publica en `usuario.github.io/repositorio/`, define `base: '/repositorio'` en `astro.config.mjs` y ajusta las rutas absolutas `/fonts/…` y `/media/…`. En un dominio propio no hace falta. |
+| **GitHub Pages** | En **Settings → Pages → Source**, elige **GitHub Actions**. El flujo `.github/workflows/deploy.yml` compila y publica en cada push a `main`, y ajusta solo la ruta base (`/repositorio/`) y el dominio. |
 
-Antes de publicar, define `site` en `astro.config.mjs` con el dominio final para que `og:image` use una URL absoluta.
+En otras plataformas, define las variables `SITE_URL` (p. ej. `https://midominio.com`) y, si se publica en una subcarpeta, `BASE_PATH` al compilar, para que `og:image` use una URL absoluta.
 
 ## Estructura
 

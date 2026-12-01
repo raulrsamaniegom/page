@@ -14,6 +14,9 @@ interface Props {
 }
 const { title, description, hud, home = false } = Astro.props;
 const root = home ? '' : 'index.html';
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// URL absoluta para redes sociales cuando se conoce el dominio (SITE_URL al compilar)
+const ogImage = Astro.site ? new URL(`${baseUrl}media/og.jpg`, Astro.site).href : 'media/og.jpg';
 const nav = [
   { n: '02', label: 'Obra', href: `${root}#obra`, id: 'obra' },
   { n: '03', label: 'Método', href: `${root}#metodo`, id: 'metodo' },
@@ -46,11 +49,11 @@ const ld = {
     <meta property="og:locale" content="es_MX" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="media/og.jpg" />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="media/logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${baseUrl}fonts/archivo-wdth.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={restCss} as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href={restCss} /></noscript>
     <slot name="head" />
