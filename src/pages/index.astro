@@ -1,0 +1,300 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import media from '../data/media.json';
+import metodoCss from '../styles/metodo.css?raw';
+import { minCss } from '../data/mincss';
+import { AWARDS, AWARD_CREDIT, BRANDS, CONTACT, SERVICES, WA_QUOTE, WA_TAB, mailto, serviceHref } from '../data/site';
+
+const M = media as Record<string, { w: number; h: number; widths: number[] }>;
+const srcset = (k: string, ext: string) => M[k].widths.map((w) => `media/${k}-${w}.${ext} ${w}w`).join(', ');
+const PORTRAIT = '(max-aspect-ratio: 4/5)';
+const title = 'Raúl Samaniego · Diseño industrial, arquitectura efímera y producción visual';
+const description = 'Estudio de diseño industrial en el Valle de México: arquitectura de eventos, stands, activaciones BTL, sistemas P.O.P., mobiliario a medida, CGI y visualización. Cinco años premiado en el a! Diseño.';
+const SHORT = ['Eventos & Recintos', 'Escenografía', 'Stands & Pabellones', 'Instalaciones BTL', 'Retail & P.O.P.', 'Mobiliario', 'Audiovisual & CGI', 'Visualización'];
+const chips = [...SERVICES.map((s, i) => ({ v: s.name, label: SHORT[i] })), { v: 'Otro proyecto', label: 'Otro proyecto' }];
+---
+<Base title={title} description={description} hud={{ mode: 'home' }} home>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/avif" imagesrcset={srcset('flow/hero-9x16', 'avif')} imagesizes="100vw" media={PORTRAIT} fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset={srcset('flow/hero-16x9', 'avif')} imagesizes="100vw" media={`not all and ${PORTRAIT}`} fetchpriority="high" />
+  </Fragment>
+
+  <!-- ============ LÁMINA 01 · PORTADA ============ -->
+  <section class="hero" id="portada" data-lamina="01" data-lamina-name="Portada" data-hero aria-labelledby="h1">
+    <div class="hero__media">
+      <picture>
+        <source media={PORTRAIT} type="image/avif" srcset={srcset('flow/hero-9x16', 'avif')} sizes="100vw" />
+        <source media={PORTRAIT} type="image/webp" srcset={srcset('flow/hero-9x16', 'webp')} sizes="100vw" />
+        <source type="image/avif" srcset={srcset('flow/hero-16x9', 'avif')} sizes="100vw" />
+        <source type="image/webp" srcset={srcset('flow/hero-16x9', 'webp')} sizes="100vw" />
+        <img src="media/flow/hero-16x9-1600.webp" alt="" width="2752" height="1536" fetchpriority="high" decoding="async" />
+      </picture>
+      <video id="heroVideo" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
+        data-portrait="media/video/teaser-9x16.mp4" data-landscape="media/video/teaser-16x9.mp4" data-mq={PORTRAIT}></video>
+    </div>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <button class="vbtn hero__pause" type="button" id="heroPause" aria-pressed="false" hidden>
+      <Icon n="pause" /><span>Pausar</span>
+    </button>
+
+    <div class="wrap hero__in">
+      <p class="hero__kicker k"><i aria-hidden="true"></i><span>D.I. Raúl Samaniego · Diseño industrial y producción visual</span></p>
+      <h1 class="d-xxl" id="h1">
+        <span class="line-mask"><span>Ingeniería</span></span>
+        <span class="line-mask"><span>que se siente.</span></span>
+        <span class="line-mask"><span class="l2">Visuales que</span></span>
+        <span class="line-mask"><span class="l2">se construyen.</span></span>
+      </h1>
+      <div class="hero__foot">
+        <p class="hero__sub">Arquitectura efímera, stands, P.O.P. y CGI para marcas, agencias y casas productoras. Del plano acotado a la noche del evento.</p>
+        <div class="hero__acts">
+          <a class="btn btn--cian" href="#obra">Explorar obra<Icon n="arrow" /></a>
+          <button class="btn" type="button" id="reelOpen" aria-haspopup="dialog"><Icon n="play" />Ver showreel <span class="muted">1:35</span></button>
+          <a class="link-arrow" href="#contacto">Iniciar proyecto<Icon n="arrow" /></a>
+        </div>
+      </div>
+      <div class="hero__bar">
+        <ul class="brands" aria-label="Marcas con proyectos en el portafolio">
+          <li class="k">Proyectos para</li>
+          {BRANDS.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="reel" id="reel" aria-label="Showreel con sonido">
+    <div class="reel__top">
+      <span class="k">Showreel · <b>Obra real con su audio original</b></span>
+      <button class="vbtn" type="button" id="reelClose"><Icon n="close" />Cerrar</button>
+    </div>
+    <div class="reel__stage">
+      <video id="reelVideo" controls playsinline preload="none" poster="media/video/showreel-poster.jpg" data-src="media/video/showreel.mp4" width="1280" height="720"></video>
+    </div>
+  </dialog>
+
+  <!-- ============ LÁMINA 02 · OCHO ESCALAS ============ -->
+  <section class="lam sec" id="obra" data-lamina="02" data-lamina-name="Ocho escalas" aria-labelledby="obra-t">
+    <div class="wrap">
+      <div class="sec__head">
+        <div>
+          <p class="k rv">Lámina 02 · Portafolio</p>
+          <h2 class="d-xl rv" id="obra-t" style="--d:.06s">Un mismo método,<br />ocho escalas.</h2>
+        </div>
+        <p class="p rv" style="--d:.12s">Del exhibidor que cabe en un anaquel al recinto completo, y del render a la pieza audiovisual. Cada escala abre su archivo de proyectos reales.</p>
+      </div>
+      <ol class="escalas" data-escalas>
+        {SERVICES.map((s, i) => (
+          <li class="esc rv" style={`--d:${i * 0.04}s`}>
+            <a href={serviceHref(s)} data-i={i}>
+              <span class="esc__n">{s.n}<i> / 08</i></span>
+              <span class="esc__t" style={`view-transition-name: esc-${s.n}`}>{s.name}</span>
+              <span class="esc__m"><span>{s.short}</span><span class="k">{s.count}</span></span>
+              <Icon n="arrow" class="esc__arrow" />
+              <span class="esc__thumb" aria-hidden="true"><Pic k={s.cover} alt="" sizes="(max-width: 899px) 90vw, 1px" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="preview" id="preview" aria-hidden="true">
+      {SERVICES.map((s) => (
+        <div class="preview__item">
+          <Pic k={s.cover} alt="" sizes="440px" />
+          <div class="preview__cap k"><span>{s.n}</span><span>{s.count}</span></div>
+        </div>
+      ))}
+      <span class="tick tick--tl"></span><span class="tick tick--br"></span>
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 03 · MÉTODO ============ -->
+  <!-- Estilos de la lámina justo antes de ella: no retrasan el primer render y existen antes de pintarla -->
+  <style is:inline set:html={minCss(metodoCss)}></style>
+  <section class="lam metodo" id="metodo" data-lamina="03" data-lamina-name="Método" data-metodo aria-labelledby="metodo-t" data-step="0">
+    <div class="metodo__pin">
+      <div class="metodo__stage" id="metodoStage" aria-hidden="true"></div>
+      <div class="metodo__fallback" aria-hidden="true"><Logo /></div>
+      <div class="wrap metodo__ui">
+        <div class="metodo__top">
+          <p class="k">Lámina 03 · Método · Vista explosionada</p>
+          <h2 class="d-xl" id="metodo-t">Tres piezas.<br />Un solo volumen.</h2>
+          <p class="p">El símbolo del estudio es su método: tres módulos que solo se sostienen cuando encajan.<span class="only-motion"> Desplázate para desarmarlo.</span></p>
+        </div>
+        <div class="metodo__steps">
+          <div class="mstep" data-s="1">
+            <span class="k">01</span><h3>La Marca</h3>
+            <p>Lo que la empresa necesita comunicar: objetivo, identidad, presupuesto y fecha de entrega.</p>
+          </div>
+          <div class="mstep" data-s="2">
+            <span class="k">02</span><h3>El Público</h3>
+            <p>Quien recorre el stand, sube al escenario o se detiene frente al exhibidor. Lo que ve, toca y recuerda.</p>
+          </div>
+          <div class="mstep" data-s="3">
+            <span class="k">03</span><h3>El Diseño</h3>
+            <p>El módulo que sostiene a los otros dos: traduce la intención en volumen, materiales y planos que un taller construye sin adivinar.</p>
+          </div>
+          <p class="metodo__close">Cuando las tres encajan, nadie nota las uniones. Ese es el trabajo.</p>
+          <div class="metodo__prog" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 04 · PREMIOS a! DISEÑO ============ -->
+  <section class="lam sec premios" id="premios" data-lamina="04" data-lamina-name="a! Diseño" data-premios aria-labelledby="premios-t">
+    <div class="premios__bg" aria-hidden="true">
+      <picture>
+        <source media={PORTRAIT} type="image/avif" srcset={srcset('flow/sala-9x16', 'avif')} sizes="100vw" />
+        <source media={PORTRAIT} type="image/webp" srcset={srcset('flow/sala-9x16', 'webp')} sizes="100vw" />
+        <source type="image/avif" srcset={srcset('flow/sala-16x9', 'avif')} sizes="100vw" />
+        <img src="media/flow/sala-16x9-1024.webp" srcset={srcset('flow/sala-16x9', 'webp')} sizes="100vw" alt="" width="2752" height="1536" loading="lazy" decoding="async" />
+      </picture>
+    </div>
+    <div class="wrap">
+      <div class="sec__head">
+        <div>
+          <p class="k rv">Lámina 04 · Premio a! Diseño · 2020 — 2024</p>
+          <h2 class="d-xl rv" id="premios-t" style="--d:.06s">Cinco años seguidos en el escenario del a!&nbsp;Diseño.</h2>
+        </div>
+        <p class="p rv" style="--d:.12s">De 2020 a 2024, un proyecto premiado en cada edición, en coautoría con Juan Pablo Dorador en Beyondit Group. Exhibidores, islas y un equipo médico: el mismo rigor en cada escala.</p>
+      </div>
+
+      <div class="years" role="tablist" aria-label="Edición del premio">
+        {AWARDS.map((a, i) => (
+          <button type="button" role="tab" id={`tab-${a.year}`} aria-controls={`aw-${a.year}`} aria-selected={i === 1 ? 'true' : 'false'} tabindex={i === 1 ? 0 : -1}>
+            {a.year}<small>{a.title}</small>
+          </button>
+        ))}
+      </div>
+
+      {AWARDS.map((a, i) => (
+        <article class:list={['award', { 'award--featured': a.featured }]} id={`aw-${a.year}`} role="tabpanel" aria-labelledby={`tab-${a.year}`} data-view="render" hidden={i !== 1}>
+          <div class="award__stage">
+            <div class="award__layer award__layer--render"><Pic k={`premios/render-${a.year}`} alt={`${a.title}: render del proyecto`} sizes="(min-width: 900px) 52vw, 92vw" /></div>
+            <div class="award__layer award__layer--noche"><Pic k={`premios/noche-${a.year}`} alt={`Premiación a! Diseño ${a.year}, ${a.title}`} sizes="(min-width: 900px) 52vw, 92vw" /></div>
+            <span class="tick tick--tl"></span><span class="tick tick--tr"></span><span class="tick tick--bl"></span><span class="tick tick--br"></span>
+            <div class="award__switch" role="group" aria-label="Vista">
+              <button type="button" aria-pressed="true" data-v="render">Render / Ingeniería</button>
+              <button type="button" aria-pressed="false" data-v="noche">Premiación</button>
+            </div>
+          </div>
+          <div class="award__body">
+            {a.featured && <p class="award__flag k">Proyecto insignia · Carcasa patentada</p>}
+            <p class="k">Premio a!&nbsp;Diseño {a.year}</p>
+            <h3>{a.title}</h3>
+            {a.subtitle && <p class="award__sub">{a.subtitle}</p>}
+            <p class="award__client mono">{a.client}</p>
+            <p class="p">{a.text}</p>
+            {a.honors && <ul class="honors" aria-label="Reconocimientos">{a.honors.map((h) => <li>{h}</li>)}</ul>}
+            <p class="k">{AWARD_CREDIT}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 05 · SISTEMA DE TRABAJO ============ -->
+  <section class="lam sec" id="sistema" data-lamina="05" data-lamina-name="Sistema" aria-labelledby="sistema-t">
+    <div class="wrap">
+      <div class="sec__head">
+        <div>
+          <p class="k rv">Lámina 05 · Sistema de trabajo B2B</p>
+          <h2 class="d-xl rv" id="sistema-t" style="--d:.06s">Un proyecto por fases. Inviertes solo en lo que necesitas.</h2>
+        </div>
+        <p class="p rv" style="--d:.12s">Trabajo directo con marcas y como estudio de diseño externo para agencias y casas productoras. En ambos casos recibes lo mismo: entregables listos para presentar y confidencialidad total.</p>
+      </div>
+
+      <div class="fases">
+        <article class="fase rv">
+          <div class="fase__img" aria-hidden="true"><Pic k="flow/fase01" alt="" sizes="420px" /></div>
+          <div class="fase__head"><span class="fase__n" aria-hidden="true">01</span><div><p class="k">Fase 01</p><h3>Diseño</h3></div></div>
+          <p>Conceptualización con varias rutas para elegir una, modelado 3D y los renders fotorrealistas necesarios para describir el proyecto elegido. Incluye dos rondas de ajustes.</p>
+          <p class="k">Para iniciar: logotipos y gráficos de la marca en alta resolución.</p>
+        </article>
+        <article class="fase rv" style="--d:.08s">
+          <div class="fase__img" aria-hidden="true"><Pic k="flow/fase02" alt="" sizes="420px" /></div>
+          <div class="fase__head"><span class="fase__n" aria-hidden="true">02</span><div><p class="k">Fase 02 · Inicia al autorizar el diseño</p><h3>Ingeniería</h3></div></div>
+          <p>Planos constructivos con cotas, vistas generales y especificaciones, cuando el proyecto los requiere, para que el taller fabrique sin adivinar.</p>
+          <p class="k fase__note">Del render aprobado al taller, sin interpretaciones.</p>
+        </article>
+        <article class="fase fase--min rv">
+          <div class="fase__head"><span class="fase__n" aria-hidden="true">+</span><div><p class="k">Opcional</p><h3>Adicionales</h3></div></div>
+          <p>Presentación ejecutiva del proyecto. Adaptación de los originales gráficos del cliente para impresión en gran formato o producción en serie.</p>
+        </article>
+        <article class="fase fase--min rv" style="--d:.08s">
+          <div class="fase__head"><span class="fase__n" aria-hidden="true">+</span><div><p class="k">Por separado</p><h3>Independientes</h3></div></div>
+          <p>Edición fotográfica y animación institucional o publicitaria, contratables sin las fases anteriores.</p>
+        </article>
+      </div>
+
+      <div class="garantias">
+        <div class="garantia rv">
+          <p class="k cian">Para agencias y casas productoras</p>
+          <h3>Confidencialidad total, de la primera llamada a la entrega.</h3>
+          <p>El cliente final, el proyecto y los archivos se tratan con absoluta reserva. Recibes entregables listos para presentar a tu cliente, con el mismo estándar que si la marca me contratara directamente.</p>
+        </div>
+        <div class="garantia rv" style="--d:.08s">
+          <p class="k">Tabulador base</p>
+          <h3>¿Prefieres ver cifras antes de conversar?</h3>
+          <p>El tabulador base es la misma referencia para marcas, agencias y casas productoras. Cada proyecto se cotiza por fases, sin sorpresas.</p>
+          <p><a class="link-arrow" href={WA_TAB} target="_blank" rel="noopener">Solicitar tabulador base<Icon n="arrow" /></a></p>
+        </div>
+      </div>
+
+      <figure class="manifiesto">
+        <figcaption class="k rv">Manifiesto<br /><b>Raúl Samaniego</b><br />Diseñador industrial</figcaption>
+        <blockquote class="rv" style="--d:.06s">
+          <p>El modelado 3D, la geometría descriptiva y el orden son mi oficio. Cuido los detalles que nadie nota <em>hasta que fallan</em>: una unión, una cota, la altura exacta de un anaquel. Y sigo incorporando herramientas nuevas para que cada proyecto llegue más lejos que el anterior.</p>
+        </blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 06 · EL PEDESTAL ============ -->
+  <section class="lam pedestal" id="contacto" data-lamina="06" data-lamina-name="El pedestal" data-pedestal aria-labelledby="contacto-t">
+    <div class="pedestal__media" aria-hidden="true">
+      <picture>
+        <source media={PORTRAIT} type="image/avif" srcset={srcset('flow/pedestal-9x16', 'avif')} sizes="100vw" />
+        <source media={PORTRAIT} type="image/webp" srcset={srcset('flow/pedestal-9x16', 'webp')} sizes="100vw" />
+        <source type="image/avif" srcset={srcset('flow/pedestal-16x9', 'avif')} sizes="100vw" />
+        <img src="media/flow/pedestal-16x9-1024.webp" srcset={srcset('flow/pedestal-16x9', 'webp')} sizes="100vw" alt="" width="2752" height="1536" loading="lazy" decoding="async" />
+      </picture>
+      <video id="pedVideo" muted playsinline loop preload="none" tabindex="-1" data-portrait="media/video/pedestal-9x16.mp4" data-landscape="media/video/pedestal-16x9.mp4" data-mq={PORTRAIT}></video>
+    </div>
+    <canvas class="pedestal__fx" id="pedFx" aria-hidden="true"></canvas>
+    <div class="pedestal__shade" aria-hidden="true"></div>
+
+    <div class="wrap pedestal__in">
+      <div class="pedestal__l">
+        <p class="k">Lámina 06 · Contacto</p>
+        <h2 class="d-xl pedestal__t" id="contacto-t" style="margin-top:14px">El pedestal está listo. Falta tu proyecto.</h2>
+        <p class="lead" style="margin-top:22px">Cuéntame la fecha, la sede y qué necesitas comunicar. Respondo con una ruta de trabajo y una cotización clara.</p>
+      </div>
+      <div class="contact-form" id="contactForm" style="display:grid;gap:22px">
+        <fieldset class="chips">
+          <legend class="k">¿Qué vas a construir?</legend>
+          {chips.map((c, i) => (
+            <label class="chip"><input type="radio" name="tipo" value={c.v} checked={i === 0} aria-label={c.v} /><span>{c.label}</span></label>
+          ))}
+        </fieldset>
+        <div class="contact-acts">
+          <a class="btn btn--cian" id="waLink" href={WA_QUOTE} target="_blank" rel="noopener"><Icon n="wa" />WhatsApp {CONTACT.phoneDisplay}</a>
+          <a class="btn" id="mailLink" href={mailto('Cotización de proyecto')}><Icon n="mail" />Enviar correo</a>
+        </div>
+        <div class="mailbox">
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <button type="button" data-copy={CONTACT.email} aria-describedby="copyStatus"><Icon n="copy" /><span>Copiar</span></button>
+        </div>
+        <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
+        <div class="contact-meta">
+          <p>¿Prefieres ver cifras primero? <a class="ulink" href={WA_TAB} target="_blank" rel="noopener">Solicita el tabulador base</a>.</p>
+          <p>Estudio propio en el Valle de México. Montajes presenciales en la zona metropolitana; diseño, ingeniería y producción digital a distancia para todo el país.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

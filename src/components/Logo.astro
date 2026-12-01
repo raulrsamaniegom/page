@@ -1,0 +1,10 @@
+---
+import { LOGO_PATHS, LOGO_VIEWBOX } from '../data/logo';
+interface Props { class?: string; title?: string }
+const { class: cls, title } = Astro.props;
+---
+<svg class={cls} viewBox={LOGO_VIEWBOX} xmlns="http://www.w3.org/2000/svg" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <path class="p1" fill="#F4F3EF" fill-rule="evenodd" d={LOGO_PATHS.marca} />
+  <path class="p2" fill="#F4F3EF" fill-rule="evenodd" d={LOGO_PATHS.publico} />
+  <path class="p3" fill="#4FD1FF" fill-rule="evenodd" d={LOGO_PATHS.diseno} />
+</svg>

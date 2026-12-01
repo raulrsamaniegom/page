@@ -1,0 +1,19 @@
+# Dependencias y compilados
+node_modules/
+dist/
+.astro/
+
+# Fuentes de medios pesadas (no se publican; ver README)
+_original/
+flow/
+
+# Herramientas locales
+.playwright-mcp/
+.claude/
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

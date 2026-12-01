@@ -1,0 +1,122 @@
+---
+import '../styles/critical.css';
+import restCss from '../styles/rest.css?url';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT, WA_QUOTE, YEAR, SERVICES, serviceHref } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Portada: las 6 láminas. Servicio: rótulo de escala. */
+  hud: { mode: 'home' } | { mode: 'service'; n: string; name: string };
+  home?: boolean;
+}
+const { title, description, hud, home = false } = Astro.props;
+const root = home ? '' : 'index.html';
+const nav = [
+  { n: '02', label: 'Obra', href: `${root}#obra`, id: 'obra' },
+  { n: '03', label: 'Método', href: `${root}#metodo`, id: 'metodo' },
+  { n: '04', label: 'a! Diseño', href: `${root}#premios`, id: 'premios' },
+  { n: '05', label: 'Sistema', href: `${root}#sistema`, id: 'sistema' },
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Raúl Samaniego · Diseño industrial y producción visual',
+  description,
+  email: CONTACT.email,
+  telephone: '+52 ' + CONTACT.phoneDisplay,
+  areaServed: 'MX',
+  address: { '@type': 'PostalAddress', addressRegion: 'Valle de México', addressCountry: 'MX' },
+  founder: { '@type': 'Person', name: 'Raúl Samaniego', jobTitle: 'Diseñador industrial' },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Ocho escalas', itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name } })) },
+};
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0C0E" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="media/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="media/logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={restCss} as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href={restCss} /></noscript>
+    <slot name="head" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body data-page={home ? 'home' : 'service'}>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="hdr" id="hdr">
+      <div class="wrap hdr__in">
+        <a class="brand" href={home ? '#portada' : 'index.html'}>
+          <Logo />
+          <span class="brand__t"><span class="brand__n">Raúl Samaniego</span><span class="brand__r">Diseño industrial · Visual</span><span class="sr-only">, inicio</span></span>
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <ul>
+            {nav.map((l) => <li><a href={l.href} data-nav={l.id}><span>{l.n}</span>{l.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="hud" id="hud" aria-hidden="true">
+          {hud.mode === 'home' ? (
+            <div><span class="hud__k">Lámina</span><span class="hud__v"><b id="hudN">01</b> de 06</span></div>
+          ) : (
+            <div><span class="hud__k">Escala</span><span class="hud__v"><b>{hud.n}</b> de 08</span></div>
+          )}
+          <div class="hud__c"><span class="hud__k">Contenido</span><span class="hud__v" id="hudName">{hud.mode === 'home' ? 'Portada' : 'Proyecto'}</span></div>
+          <div class="hud__x"><span class="hud__k">D.I.</span><span class="hud__v">R. Samaniego · {YEAR}</span></div>
+        </div>
+        <a class="btn btn--s hdr__cta" href={`${root}#contacto`}>Iniciar proyecto</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" id="menuOpen"><i aria-hidden="true"></i>Menú</button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" inert>
+      <div class="menu__top">
+        <span class="k">Índice · Láminas</span>
+        <button class="menu-btn" type="button" id="menuClose"><Icon n="close" class="ic" />Cerrar</button>
+      </div>
+      <nav class="menu__list" aria-label="Menú móvil">
+        <a href={`${root}#portada`}><span>01</span>Portada</a>
+        {nav.map((l) => <a href={l.href}><span>{l.n}</span>{l.label}</a>)}
+        <a href={`${root}#contacto`}><span>06</span>Contacto</a>
+      </nav>
+      <div class="menu__foot">
+        <a class="btn btn--cian" href={WA_QUOTE} target="_blank" rel="noopener"><Icon n="wa" />WhatsApp {CONTACT.phoneDisplay}</a>
+        <a class="btn" href={`mailto:${CONTACT.email}`}><Icon n="mail" />{CONTACT.email}</a>
+      </div>
+    </div>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap ftr__in">
+        <p class="k">© {YEAR} Raúl Samaniego · Diseño industrial y producción visual · Estudio en el {CONTACT.studio}</p>
+        <nav class="ftr__links" aria-label="Escalas">
+          {SERVICES.map((s) => <a href={serviceHref(s)}><span>{s.n}</span> {s.name}</a>)}
+        </nav>
+      </div>
+    </footer>
+
+
+    <script>
+      import '../scripts/core';
+    </script>
+  </body>
+</html>

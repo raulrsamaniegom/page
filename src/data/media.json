@@ -1,0 +1,717 @@
+{
+ "svc/activacion-btl/cabecera-smeg": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/activacion-btl/consultant-interacting-at-beauty-a805db2c-2k": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/activacion-btl/estacion-nespresso": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/activacion-btl/gondola-smeg": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/activacion-btl/portal-kinder": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/activacion-btl/tunel-adidas": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/activacion-btl/villa-lysol": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/activacion-btl/villa-navidena-lysol": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-complejo/skandia-vista-01": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-complejo/skandia-vista-02": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-complejo/skandia-vista-03": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-complejo/skandia-vista-04": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-complejo/skandia-vista-05": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-complejo/skandia-vista-06": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-complejo/skandia-vista-07": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-complejo/skandia-vista-10": {
+  "w": 1600,
+  "h": 893,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-estandar/carrito-lyncott-mesa-sana": {
+  "w": 1600,
+  "h": 1134,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-estandar/escanario-lyncott-mesa-sana": {
+  "w": 1600,
+  "h": 988,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-estandar/lyncott-mesa-sana": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-estandar/mesa-de-comida-lyncott-mesa-sana": {
+  "w": 1472,
+  "h": 1440,
+  "widths": [
+   640,
+   1024,
+   1472
+  ]
+ },
+ "svc/evento-estandar/photo-booth-aereo-lyncott-mesa-sana": {
+  "w": 1541,
+  "h": 1415,
+  "widths": [
+   640,
+   1024,
+   1541
+  ]
+ },
+ "svc/evento-estandar/photo-booth-glam-cam-lyncott-mesa-sana": {
+  "w": 1600,
+  "h": 1197,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-estandar/registro-lyncott-mesa-sana": {
+  "w": 1600,
+  "h": 902,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/evento-estandar/uniformes": {
+  "w": 291,
+  "h": 491,
+  "widths": [
+   291
+  ]
+ },
+ "svc/muebles/foto-mesa-biomorfica-y-silla-bucket-01": {
+  "w": 1086,
+  "h": 1448,
+  "widths": [
+   640,
+   1024,
+   1086
+  ]
+ },
+ "svc/muebles/foto-mesa-biomorfica-y-silla-bucket-02": {
+  "w": 1086,
+  "h": 1448,
+  "widths": [
+   640,
+   1024,
+   1086
+  ]
+ },
+ "svc/muebles/foto-mesa-biomorfica-y-silla-bucket-03": {
+  "w": 1448,
+  "h": 1086,
+  "widths": [
+   640,
+   1024,
+   1448
+  ]
+ },
+ "svc/muebles/plano-mesa-biomorfica-rustica": {
+  "w": 1600,
+  "h": 1235,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/muebles/plano-silla-bucket": {
+  "w": 1600,
+  "h": 1237,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/muebles/render-mesa-biomorfica-rustica": {
+  "w": 1600,
+  "h": 842,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/muebles/render-silla": {
+  "w": 1600,
+  "h": 2143,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/pop/cabecera-aje-hey-pop-soda": {
+  "w": 1600,
+  "h": 2844,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/pop/cabecera-ion-x": {
+  "w": 1600,
+  "h": 2844,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/pop/cabeceras-heinz": {
+  "w": 1600,
+  "h": 2745,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/pop/ciel-ecofriendly-v-a-ambientado": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/pop/exhibidor-4-pallets": {
+  "w": 1194,
+  "h": 998,
+  "widths": [
+   640,
+   1024,
+   1194
+  ]
+ },
+ "svc/pop/isla-vida-r2": {
+  "w": 1600,
+  "h": 2124,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/pop/pdv-mini-nescafe": {
+  "w": 754,
+  "h": 800,
+  "widths": [
+   640,
+   754
+  ]
+ },
+ "svc/pop/triciclo-blak": {
+  "w": 1125,
+  "h": 1200,
+  "widths": [
+   640,
+   1024,
+   1125
+  ]
+ },
+ "svc/retoque-ia/eternal-secret-08": {
+  "w": 1600,
+  "h": 1195,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/retoque-ia/h-m-01": {
+  "w": 1600,
+  "h": 1195,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/retoque-ia/loreal": {
+  "w": 1600,
+  "h": 1195,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/retoque-ia/louis-vuitton-07": {
+  "w": 1600,
+  "h": 1195,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/retoque-ia/mary-kay-01": {
+  "w": 1600,
+  "h": 1195,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/retoque-ia/mary-kay-02": {
+  "w": 1600,
+  "h": 1195,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/retoque-ia/mary-kay-04": {
+  "w": 1600,
+  "h": 1195,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/retoque-ia/nyx-02": {
+  "w": 1600,
+  "h": 1195,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/stands/foto-stand-flanax": {
+  "w": 900,
+  "h": 1600,
+  "widths": [
+   640,
+   900
+  ]
+ },
+ "svc/stands/foto-stand-mestres": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/stands/plano-stand-fanax": {
+  "w": 1600,
+  "h": 1236,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/stands/plano-stand-mestres": {
+  "w": 1600,
+  "h": 1236,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/stands/render-stand-flanax": {
+  "w": 1318,
+  "h": 1440,
+  "widths": [
+   640,
+   1024,
+   1318
+  ]
+ },
+ "svc/stands/render-stand-mestres": {
+  "w": 1331,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1331
+  ]
+ },
+ "svc/stands/stand-dr-simi-r2": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/stands/x-gear-maratones-v2-dia": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc/video-ia/animacion-hey-pop-soda-poster": {
+  "w": 1280,
+  "h": 730,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "svc/video-ia/barradas-avenida-chapultepec-148-poster": {
+  "w": 720,
+  "h": 1280,
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "svc/video-ia/cabecera-aje-volt-close-up-pantalla-poster": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "svc/video-ia/cortinilla-actinver-intro-poster": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "svc/video-ia/digital-interface-heinz-ai-cookbook-poster": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "svc/video-ia/digital-interface-visualization-poster": {
+  "w": 720,
+  "h": 1280,
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "svc/video-ia/energy-drink-can-with-roots-poster": {
+  "w": 720,
+  "h": 1280,
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "svc/video-ia/glacial-boveda-de-frescura-poster": {
+  "w": 720,
+  "h": 1280,
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "svc/video-ia/timeout-arma-tu-pedido-poster": {
+  "w": 720,
+  "h": 1280,
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "premios/render-2020": {
+  "w": 677,
+  "h": 1400,
+  "widths": [
+   560,
+   677
+  ]
+ },
+ "premios/noche-2020": {
+  "w": 1082,
+  "h": 790,
+  "widths": [
+   560,
+   1000
+  ]
+ },
+ "premios/render-2021": {
+  "w": 1326,
+  "h": 1335,
+  "widths": [
+   560,
+   1000
+  ]
+ },
+ "premios/noche-2021": {
+  "w": 1100,
+  "h": 771,
+  "widths": [
+   560,
+   1000
+  ]
+ },
+ "premios/render-2022": {
+  "w": 973,
+  "h": 1002,
+  "widths": [
+   560,
+   973
+  ]
+ },
+ "premios/noche-2022": {
+  "w": 718,
+  "h": 1100,
+  "widths": [
+   560,
+   718
+  ]
+ },
+ "premios/render-2023": {
+  "w": 249,
+  "h": 1024,
+  "widths": [
+   249
+  ]
+ },
+ "premios/noche-2023": {
+  "w": 880,
+  "h": 1100,
+  "widths": [
+   560,
+   880
+  ]
+ },
+ "premios/render-2024": {
+  "w": 1229,
+  "h": 1400,
+  "widths": [
+   560,
+   1000
+  ]
+ },
+ "premios/noche-2024": {
+  "w": 880,
+  "h": 1100,
+  "widths": [
+   560,
+   880
+  ]
+ },
+ "flow/hero-16x9": {
+  "w": 2752,
+  "h": 1536,
+  "widths": [
+   960,
+   1600,
+   2400
+  ]
+ },
+ "flow/hero-9x16": {
+  "w": 1536,
+  "h": 2752,
+  "widths": [
+   540,
+   828
+  ]
+ },
+ "flow/fase01": {
+  "w": 1792,
+  "h": 2400,
+  "widths": [
+   600,
+   1000
+  ]
+ },
+ "flow/fase02": {
+  "w": 1792,
+  "h": 2400,
+  "widths": [
+   600,
+   1000
+  ]
+ },
+ "flow/sala-16x9": {
+  "w": 2752,
+  "h": 1536,
+  "widths": [
+   1024,
+   1920
+  ]
+ },
+ "flow/sala-9x16": {
+  "w": 1536,
+  "h": 2752,
+  "widths": [
+   600,
+   900
+  ]
+ },
+ "flow/pedestal-16x9": {
+  "w": 2752,
+  "h": 1536,
+  "widths": [
+   1024,
+   1920
+  ]
+ },
+ "flow/pedestal-9x16": {
+  "w": 1536,
+  "h": 2752,
+  "widths": [
+   600,
+   900
+  ]
+ },
+ "flow/ensamble": {
+  "w": 2752,
+  "h": 1536,
+  "widths": [
+   1024,
+   1600
+  ]
+ }
+}

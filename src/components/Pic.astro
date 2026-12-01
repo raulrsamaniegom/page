@@ -1,0 +1,33 @@
+---
+// <picture> responsiva AVIF + WebP a partir del manifiesto generado por scripts/media.mjs
+import media from '../data/media.json';
+
+interface Props {
+  k: string;
+  alt: string;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+const { k, alt, sizes = '100vw', eager = false, class: cls, fetchpriority } = Astro.props;
+const m = (media as Record<string, { w: number; h: number; widths: number[] }>)[k];
+if (!m) throw new Error(`Imagen no encontrada en el manifiesto: ${k}`);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const set = (ext: string) => m.widths.map((w) => `${base}media/${k}-${w}.${ext} ${w}w`).join(', ');
+const fallbackW = m.widths[Math.min(1, m.widths.length - 1)];
+const h = Math.round((m.h / m.w) * m.w);
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+  <img
+    src={`${base}media/${k}-${fallbackW}.webp`}
+    alt={alt}
+    width={m.w}
+    height={h}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={fetchpriority}
+  />
+</picture>

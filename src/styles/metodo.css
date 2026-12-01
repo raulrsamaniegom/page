@@ -1,0 +1,66 @@
+/* ==========================================================================
+   LÁMINA 03 · Método (escena 3D)
+   ========================================================================== */
+.metodo { position: relative; }
+/* Recorrido del método: altura reservada desde el primer render (sin pin-spacer que mueva el layout).
+   El cuadro se queda fijo con sticky y el scroll dentro de la lámina mueve la escena. */
+.js .metodo { height: calc(100svh + 260vh); }
+.metodo__pin { position: relative; height: 100svh; min-height: 560px; display: grid; overflow: hidden; }
+.js .metodo__pin { position: sticky; top: 0; }
+@media (prefers-reduced-motion: reduce) { .js .metodo { height: auto; } .js .metodo__pin { position: relative; height: auto; } }
+.metodo__stage { position: absolute; inset: 0; }
+.metodo__stage canvas { width: 100% !important; height: 100% !important; }
+.metodo__fallback { position: absolute; inset: 0; display: grid; place-items: center; }
+.metodo__fallback svg { width: min(56vw, 440px); height: auto; overflow: visible; }
+.metodo__fallback .p1, .metodo__fallback .p2, .metodo__fallback .p3 { transform-box: fill-box; transform-origin: center; transition: transform 1s var(--ease); }
+.metodo[data-step='1'] .metodo__fallback .p1, .metodo[data-step='2'] .metodo__fallback .p1, .metodo[data-step='3'] .metodo__fallback .p1 { transform: translate(-9%, -7%); }
+.metodo[data-step='1'] .metodo__fallback .p2, .metodo[data-step='2'] .metodo__fallback .p2, .metodo[data-step='3'] .metodo__fallback .p2 { transform: translate(9%, -5%); }
+.metodo[data-step='1'] .metodo__fallback .p3, .metodo[data-step='2'] .metodo__fallback .p3, .metodo[data-step='3'] .metodo__fallback .p3 { transform: translate(0, 9%); }
+.metodo__fallback path { transition: opacity .6s var(--ease); }
+.metodo[data-step='1'] .metodo__fallback .p2, .metodo[data-step='1'] .metodo__fallback .p3,
+.metodo[data-step='2'] .metodo__fallback .p1, .metodo[data-step='2'] .metodo__fallback .p3,
+.metodo[data-step='3'] .metodo__fallback .p1, .metodo[data-step='3'] .metodo__fallback .p2 { opacity: .22; }
+.metodo.has-3d .metodo__fallback { opacity: 0; visibility: hidden; transition: opacity .8s, visibility 0s .8s; }
+.metodo__ui { position: relative; z-index: 2; display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; padding-top: calc(var(--hdr) + 20px); padding-bottom: 76px; pointer-events: none; }
+.metodo__ui a, .metodo__ui button { pointer-events: auto; }
+.metodo__top { display: grid; gap: 14px; max-width: 760px; }
+.metodo__steps { position: relative; align-self: end; display: grid; gap: 0; }
+.mstep { border-top: 1px solid var(--line); padding-block: 14px; display: grid; grid-template-columns: 3rem 1fr; gap: 4px 12px; transition: opacity .5s var(--ease); }
+.mstep h3 { font-size: clamp(1.4rem, 1rem + 1.8vw, 2.6rem); font-weight: 720; font-stretch: 106%; letter-spacing: -0.03em; line-height: 1; }
+.mstep p { grid-column: 2; color: var(--hueso-2); max-width: 44ch; font-size: var(--fs-s); }
+.mstep .k { padding-top: .5em; }
+.js .metodo[data-step] .mstep { opacity: .28; }
+.js .metodo[data-step='0'] .mstep, .js .metodo[data-step='4'] .mstep { opacity: 1; }
+.js .metodo[data-step='1'] .mstep[data-s='1'], .js .metodo[data-step='2'] .mstep[data-s='2'], .js .metodo[data-step='3'] .mstep[data-s='3'] { opacity: 1; }
+.mstep[data-s='3'] .k { color: var(--cian); }
+.metodo__close { margin-top: 18px; font-size: var(--fs-l); max-width: 30ch; line-height: 1.25; }
+.metodo__prog { display: flex; gap: 6px; margin-top: 18px; }
+.metodo__prog i { width: 28px; height: 2px; background: var(--line-2); transition: background-color .4s; }
+.metodo__prog i.on { background: var(--cian); }
+@media (min-width: 900px) {
+  .metodo__ui { grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; column-gap: 48px; }
+  .metodo__top { grid-column: 1 / -1; }
+  .metodo__steps { grid-column: 1; align-self: end; }
+  .metodo__fallback { left: 38%; }
+}
+@media (max-width: 899px) {
+  /* Móvil: título arriba, símbolo al centro y un solo paso a la vez abajo */
+  .metodo__stage, .metodo__fallback { top: calc(var(--hdr) + 136px); bottom: 31%; }
+  .metodo__fallback svg { width: min(54vw, 230px); }
+  .metodo__top .p { display: none; }
+  .metodo__steps { min-height: 10.5rem; align-content: end; }
+  .js .metodo:not([data-step='0']):not([data-step='4']) .mstep { position: absolute; left: 0; right: 0; bottom: 2.4rem; opacity: 0; pointer-events: none; }
+  .js .metodo[data-step='1'] .mstep[data-s='1'], .js .metodo[data-step='2'] .mstep[data-s='2'], .js .metodo[data-step='3'] .mstep[data-s='3'] { opacity: 1; }
+  .js .metodo[data-step='0'] .mstep, .js .metodo[data-step='4'] .mstep { display: none; }
+  .js .metodo:not([data-step='0']):not([data-step='4']) .metodo__close { visibility: hidden; }
+  .mstep h3 { font-size: 1.9rem; }
+  .mstep p { font-size: .95rem; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .js .metodo .mstep { display: grid !important; position: static !important; opacity: 1 !important; }
+  .metodo__stage { display: none; }
+  .metodo__fallback { position: relative; top: auto; bottom: auto; height: 240px; order: 2; margin-bottom: 64px; }
+  .metodo__ui { order: 1; min-height: 0; padding-bottom: 24px; }
+  .metodo__close { visibility: visible !important; }
+}
+

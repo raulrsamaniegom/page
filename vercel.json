@@ -1,0 +1,45 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/servicio-evento-complejo.html",
+      "destination": "/servicio-eventos-recintos.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicio-evento-estandar.html",
+      "destination": "/servicio-escenografia-experiencias.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicio-stands.html",
+      "destination": "/servicio-stands-pabellones.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicio-activacion-btl.html",
+      "destination": "/servicio-instalaciones-btl.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicio-pop.html",
+      "destination": "/servicio-retail-pop.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicio-muebles.html",
+      "destination": "/servicio-mobiliario.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicio-video-ia.html",
+      "destination": "/servicio-audiovisual-cgi.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicio-retoque-ia.html",
+      "destination": "/servicio-visualizacion-compositing.html",
+      "permanent": true
+    }
+  ]
+}

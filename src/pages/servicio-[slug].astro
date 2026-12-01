@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Icon from '../components/Icon.astro';
+import media from '../data/media.json';
+import svcHeroCss from '../styles/service-hero.css?raw';
+import { minCss } from '../data/mincss';
+import { CONTACT, SERVICES, WA_TAB, mailto, serviceHref, wa, type Service } from '../data/site';
+
+export function getStaticPaths() {
+  return SERVICES.map((s, i) => ({ params: { slug: s.slug }, props: { s, next: SERVICES[(i + 1) % SERVICES.length] } }));
+}
+const { s, next } = Astro.props as { s: Service; next: Service };
+const waSvc = wa(`Hola, Raúl. Vi tu sitio y me interesa cotizar: ${s.name}.`);
+const MM = media as Record<string, { w: number; h: number; widths: number[] }>;
+const big = (k: string) => `media/${k}-${MM[k].widths[MM[k].widths.length - 1]}.webp`;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base title={`${s.name} · Raúl Samaniego`} description={`${s.titular} ${s.desc}`} hud={{ mode: 'service', n: s.n, name: s.name }}>
+  <style is:inline set:html={minCss(svcHeroCss)}></style>
+  <article data-servicio>
+    <header class="sv-hero" data-lamina-name="Proyecto" data-lamina="">
+      <div class="wrap">
+        <p class="migas k"><a href="index.html#obra">Ocho escalas</a><span aria-hidden="true">/</span><span>Escala {s.n} de 08</span></p>
+        <h1 class="d-xxl" style={`view-transition-name: esc-${s.n}`}>{s.name}</h1>
+        <div class="sv-hero__grid">
+          <p class="sv-hero__titular">{s.titular}</p>
+          <div style="display:grid;gap:22px">
+            <p class="p">{s.desc}</p>
+            <div class="hero__acts">
+              <a class="btn btn--cian" href="#contacto">Iniciar proyecto<Icon n="arrow" /></a>
+              <a class="link-arrow" href="#proyectos">Ver proyectos<Icon n="arrow" /></a>
+            </div>
+          </div>
+          <p class="k" style="text-align:right">{s.count}</p>
+        </div>
+      </div>
+      <div class="sv-hero__cover"><Pic k={s.cover} alt={s.coverAlt} sizes="100vw" eager fetchpriority="high" /></div>
+    </header>
+
+    <div id="proyectos">
+      {s.blocks.map((b) => (
+        <section class="sv-block" data-lamina-name={({ secuencia: 'Recorrido', galeria: 'Galería', trazo: 'Plano a obra', videos: 'Piezas' } as const)[b.kind]} data-lamina="" aria-label={b.title}>
+          <div class="wrap">
+            <div class="sv-block__head">
+              <h2 class="d-xl">{b.title}</h2>
+              {'lead' in b && b.lead && <p class="p">{b.lead}</p>}
+            </div>
+
+            {b.kind === 'secuencia' && (
+              <div class="seq" data-lb-group>
+                {b.items.map((it, i) => (
+                  <figure class="fig seq__item rv" style={`--d:${(i % 3) * 0.05}s`}>
+                    <button type="button" class="fig__btn" data-lb={big(it.key)} data-lb-cap={it.alt} aria-label={`Ampliar: ${it.alt}`}>
+                      <Pic k={it.key} alt={it.alt} sizes={i === 0 || i === b.items.length - 1 ? '100vw' : '(min-width: 900px) 33vw, 100vw'} />
+                    </button>
+                    <figcaption><span class="k">{pad(i + 1)}</span>{it.alt}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+
+            {b.kind === 'galeria' && (
+              <div class:list={['gal', { 'gal--single': b.items.length === 1, 'gal--wide': b.items.length === 2 }]} data-lb-group>
+                {b.items.map((it, i) => (
+                  <figure class="fig rv" style={`--d:${(i % 3) * 0.05}s`}>
+                    <button type="button" class="fig__btn" data-lb={big(it.key)} data-lb-cap={it.alt} aria-label={`Ampliar: ${it.alt}`}>
+                      <Pic k={it.key} alt={it.alt} sizes="(min-width: 1100px) 33vw, (min-width: 600px) 50vw, 100vw" />
+                    </button>
+                    <figcaption><span class="k">{pad(i + 1)}</span>{it.alt}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+
+            {b.kind === 'trazo' && (
+              <div class="trazos">
+                {b.items.map((t) => (
+                  <article class="trazo" data-paso="0">
+                    <header class="trazo__head">
+                      <h3>{t.title}</h3>
+                      <p class="k">{t.sub}</p>
+                    </header>
+                    <div class="trazo__fig" role="group" aria-label={`${t.title}: del plano a la obra`}>
+                      <div class="trazo__layer trazo__layer--plano" data-k="0"><Pic k={t.plano} alt={`${t.title}: plano`} sizes="(min-width: 900px) 62vw, 100vw" /></div>
+                      <div class="trazo__layer" data-k="1"><Pic k={t.render} alt={`${t.title}: render`} sizes="(min-width: 900px) 62vw, 100vw" /></div>
+                      <div class="trazo__layer" data-k="2"><Pic k={t.obra} alt={`${t.title}: obra terminada`} sizes="(min-width: 900px) 62vw, 100vw" /></div>
+                      <span class="tick tick--tl"></span><span class="tick tick--br"></span>
+                    </div>
+                    <div class="trazo__ctl" role="group" aria-label="Etapa">
+                      <button type="button" data-k="0" aria-pressed="true"><span>01</span>Plano</button>
+                      <button type="button" data-k="1" aria-pressed="false"><span>02</span>Render</button>
+                      <button type="button" data-k="2" aria-pressed="false"><span>03</span>Obra</button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {b.kind === 'videos' && [b.items.filter((v) => v.w > v.h), b.items.filter((v) => v.h >= v.w)].map((grp, g) => (
+              <div class:list={['vids', g === 0 ? 'vids--h' : 'vids--v']}>
+                {grp.map((v, i) => (
+                  <figure class="vid rv" style={`--d:${(i % 3) * 0.05}s`}>
+                    <div class:list={['vid__box', g === 1 ? 'vid__box--v' : 'vid__box--h']}>
+                      <video muted playsinline loop preload="none" width={v.w} height={v.h}
+                        poster={big(`svc/video-ia/${v.poster}`)} data-src={`media/video/servicios/${v.file}.mp4`} aria-label={v.caption}></video>
+                      <button type="button" class="vbtn vid__snd" aria-pressed="false" aria-label={`Activar sonido: ${v.caption}`}><Icon n="mute" /><span>Sonido</span></button>
+                    </div>
+                    <figcaption><span class="k">{pad(i + 1 + (g === 1 ? b.items.filter((x) => x.w > x.h).length : 0))}</span>{v.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <nav class="sv-next" aria-label="Siguiente escala" data-lamina-name="Siguiente escala" data-lamina="">
+      <a class="wrap" href={serviceHref(next)}>
+        <span class="k">Siguiente escala · {next.n} de 08</span>
+        <span class="sv-next__name d-xl">{next.name}<Icon n="arrow" /></span>
+      </a>
+    </nav>
+
+    <section class="sv-block" id="contacto" data-lamina-name="Contacto" data-lamina="" aria-labelledby="cta-t">
+      <div class="wrap" style="display:grid;gap:26px">
+        <p class="k">Contacto · {s.name}</p>
+        <h2 class="d-xl" id="cta-t">¿Tienes un proyecto en puerta?</h2>
+        <p class="lead">Un exhibidor, un stand, un evento completo o una idea que todavía no tiene forma. Cuéntame el reto y te respondo con una ruta de trabajo y una cotización clara.</p>
+        <div class="contact-acts">
+          <a class="btn btn--cian" href={waSvc} target="_blank" rel="noopener"><Icon n="wa" />WhatsApp {CONTACT.phoneDisplay}</a>
+          <a class="btn" href={mailto(`Cotización: ${s.name}`)}><Icon n="mail" />Enviar correo</a>
+        </div>
+        <div class="mailbox" style="width:fit-content;max-width:100%">
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <button type="button" data-copy={CONTACT.email} aria-describedby="copyStatus"><Icon n="copy" /><span>Copiar</span></button>
+        </div>
+        <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
+        <p class="contact-meta">¿Prefieres ver cifras primero? <a class="ulink" href={WA_TAB} target="_blank" rel="noopener">Solicita el tabulador base</a>.</p>
+      </div>
+    </section>
+  </article>
+
+  <dialog class="lb" id="lb" aria-label="Visor de imagen">
+    <div class="lb__top"><span class="k" id="lbCap"></span><button class="vbtn" type="button" id="lbClose"><Icon n="close" />Cerrar</button></div>
+    <div class="lb__stage"><img id="lbImg" alt="" /></div>
+    <div class="lb__nav">
+      <button class="vbtn" type="button" id="lbPrev"><Icon n="left" />Anterior</button>
+      <span class="k" id="lbCount"></span>
+      <button class="vbtn" type="button" id="lbNext">Siguiente<Icon n="arrow" /></button>
+    </div>
+  </dialog>
+</Base>
