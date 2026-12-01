@@ -8,9 +8,9 @@ import { minCss } from '../data/mincss';
 import { CONTACT, SERVICES, WA_TAB, mailto, serviceHref, wa, type Service } from '../data/site';
 
 export function getStaticPaths() {
-  return SERVICES.map((s, i) => ({ params: { slug: s.slug }, props: { s, next: SERVICES[(i + 1) % SERVICES.length] } }));
+  return SERVICES.map((s, i) => ({ params: { slug: s.slug }, props: { s, next: SERVICES[(i + 1) % SERVICES.length], prev: SERVICES[(i + SERVICES.length - 1) % SERVICES.length] } }));
 }
-const { s, next } = Astro.props as { s: Service; next: Service };
+const { s, next, prev } = Astro.props as { s: Service; next: Service; prev: Service };
 const waSvc = wa(`Hola, Raúl. Vi tu sitio y me interesa cotizar: ${s.name}.`);
 const MM = media as Record<string, { w: number; h: number; widths: number[] }>;
 const big = (k: string) => `media/${k}-${MM[k].widths[MM[k].widths.length - 1]}.webp`;
@@ -21,7 +21,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <article data-servicio>
     <header class="sv-hero" data-lamina-name="Proyecto" data-lamina="">
       <div class="wrap">
-        <p class="migas k"><a href="index.html#obra">Ocho escalas</a><span aria-hidden="true">/</span><span>Escala {s.n} de 08</span></p>
+        <div class="sv-top">
+          <a class="btn btn--s sv-back" href="index.html"><Icon n="left" />Volver al inicio</a>
+          <nav class="migas k" aria-label="Estás aquí"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><a href="index.html#obra">Servicios</a><span aria-hidden="true">/</span><span aria-current="page">Escala {s.n} de 08</span></nav>
+        </div>
         <h1 class="d-xxl" style={`view-transition-name: esc-${s.n}`}>{s.name}</h1>
         <div class="sv-hero__grid">
           <p class="sv-hero__titular">{s.titular}</p>
@@ -54,7 +57,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                     <button type="button" class="fig__btn" data-lb={big(it.key)} data-lb-cap={it.alt} aria-label={`Ampliar: ${it.alt}`}>
                       <Pic k={it.key} alt={it.alt} sizes={i === 0 || i === b.items.length - 1 ? '100vw' : '(min-width: 900px) 33vw, 100vw'} />
                     </button>
-                    <figcaption><span class="k">{pad(i + 1)}</span>{it.alt}</figcaption>
+                    <figcaption><span class="k">{pad(i + 1)}</span><span>{it.alt}</span></figcaption>
                   </figure>
                 ))}
               </div>
@@ -67,7 +70,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                     <button type="button" class="fig__btn" data-lb={big(it.key)} data-lb-cap={it.alt} aria-label={`Ampliar: ${it.alt}`}>
                       <Pic k={it.key} alt={it.alt} sizes="(min-width: 1100px) 33vw, (min-width: 600px) 50vw, 100vw" />
                     </button>
-                    <figcaption><span class="k">{pad(i + 1)}</span>{it.alt}</figcaption>
+                    <figcaption><span class="k">{pad(i + 1)}</span><span>{it.alt}</span></figcaption>
                   </figure>
                 ))}
               </div>
@@ -106,7 +109,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                         poster={big(`svc/video-ia/${v.poster}`)} data-src={`media/video/servicios/${v.file}.mp4`} aria-label={v.caption}></video>
                       <button type="button" class="vbtn vid__snd" aria-pressed="false" aria-label={`Activar sonido: ${v.caption}`}><Icon n="mute" /><span>Sonido</span></button>
                     </div>
-                    <figcaption><span class="k">{pad(i + 1 + (g === 1 ? b.items.filter((x) => x.w > x.h).length : 0))}</span>{v.caption}</figcaption>
+                    <figcaption><span class="k">{pad(i + 1 + (g === 1 ? b.items.filter((x) => x.w > x.h).length : 0))}</span><span>{v.caption}</span></figcaption>
                   </figure>
                 ))}
               </div>
@@ -116,11 +119,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
       ))}
     </div>
 
-    <nav class="sv-next" aria-label="Siguiente escala" data-lamina-name="Siguiente escala" data-lamina="">
-      <a class="wrap" href={serviceHref(next)}>
-        <span class="k">Siguiente escala · {next.n} de 08</span>
+    <nav class="sv-next" aria-label="Seguir navegando" data-lamina-name="Seguir navegando" data-lamina="">
+      <a class="wrap sv-next__main" href={serviceHref(next)}>
+        <span class="k">Siguiente servicio · {next.n} de 08</span>
         <span class="sv-next__name d-xl">{next.name}<Icon n="arrow" /></span>
       </a>
+      <div class="wrap sv-next__more">
+        <a class="btn" href={serviceHref(prev)}><Icon n="left" /><span>Anterior: <b>{prev.name}</b></span></a>
+        <a class="btn" href="index.html#obra">Ver los 8 servicios</a>
+        <a class="btn btn--cian" href="index.html"><Icon n="left" />Volver al inicio</a>
+      </div>
     </nav>
 
     <section class="sv-block" id="contacto" data-lamina-name="Contacto" data-lamina="" aria-labelledby="cta-t">
@@ -141,6 +149,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
     </section>
   </article>
+
+  <a class="to-home" id="toHome" href="index.html" aria-label="Volver al inicio"><Icon n="left" /><span>Inicio</span></a>
 
   <dialog class="lb" id="lb" aria-label="Visor de imagen">
     <div class="lb__top"><span class="k" id="lbCap"></span><button class="vbtn" type="button" id="lbClose"><Icon n="close" />Cerrar</button></div>

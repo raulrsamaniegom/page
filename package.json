@@ -7,7 +7,9 @@
     "media": "node scripts/media.mjs",
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview --port 4321"
+    "check": "node scripts/check-dist.mjs",
+    "preview": "astro preview --port 4321",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -28,5 +30,8 @@
     "esbuild@0.25.12": true,
     "sharp@0.34.5": true,
     "sharp@0.35.6": true
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

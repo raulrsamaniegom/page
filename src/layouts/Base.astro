@@ -11,13 +11,17 @@ interface Props {
   /** Portada: las 6 láminas. Servicio: rótulo de escala. */
   hud: { mode: 'home' } | { mode: 'service'; n: string; name: string };
   home?: boolean;
+  /** Página de error: puede servirse desde cualquier ruta, así que fija la base de los enlaces relativos. */
+  fixedBase?: boolean;
+  noindex?: boolean;
 }
-const { title, description, hud, home = false } = Astro.props;
+const { title, description, hud, home = false, fixedBase = false, noindex = false } = Astro.props;
 const root = home ? '' : 'index.html';
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // URL absoluta para redes sociales cuando se conoce el dominio (SITE_URL al compilar)
 const ogImage = Astro.site ? new URL(`${baseUrl}media/og.jpg`, Astro.site).href : 'media/og.jpg';
 const nav = [
+  { n: '01', label: 'Inicio', href: home ? '#portada' : 'index.html', id: 'portada' },
   { n: '02', label: 'Obra', href: `${root}#obra`, id: 'obra' },
   { n: '03', label: 'Método', href: `${root}#metodo`, id: 'metodo' },
   { n: '04', label: 'a! Diseño', href: `${root}#premios`, id: 'premios' },
@@ -40,11 +44,14 @@ const ld = {
 <html lang="es-MX">
   <head>
     <meta charset="utf-8" />
+    {fixedBase && <base href={import.meta.env.BASE_URL.replace(/\/?$/, '/')} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0B0C0E" />
     <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no, date=no" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:title" content={title} />
@@ -78,7 +85,9 @@ const ld = {
           {hud.mode === 'home' ? (
             <div><span class="hud__k">Lámina</span><span class="hud__v"><b id="hudN">01</b> de 06</span></div>
           ) : (
-            <div><span class="hud__k">Escala</span><span class="hud__v"><b>{hud.n}</b> de 08</span></div>
+            hud.n === '--'
+              ? <div><span class="hud__k">Error</span><span class="hud__v"><b>404</b></span></div>
+              : <div><span class="hud__k">Escala</span><span class="hud__v"><b>{hud.n}</b> de 08</span></div>
           )}
           <div class="hud__c"><span class="hud__k">Contenido</span><span class="hud__v" id="hudName">{hud.mode === 'home' ? 'Portada' : 'Proyecto'}</span></div>
           <div class="hud__x"><span class="hud__k">D.I.</span><span class="hud__v">R. Samaniego · {YEAR}</span></div>
@@ -90,13 +99,16 @@ const ld = {
 
     <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" inert>
       <div class="menu__top">
-        <span class="k">Índice · Láminas</span>
+        <span class="k">Índice</span>
         <button class="menu-btn" type="button" id="menuClose"><Icon n="close" class="ic" />Cerrar</button>
       </div>
       <nav class="menu__list" aria-label="Menú móvil">
-        <a href={`${root}#portada`}><span>01</span>Portada</a>
         {nav.map((l) => <a href={l.href}><span>{l.n}</span>{l.label}</a>)}
         <a href={`${root}#contacto`}><span>06</span>Contacto</a>
+      </nav>
+      <nav class="menu__svc" aria-label="Servicios">
+        <p class="k">Servicios</p>
+        <ul>{SERVICES.map((s) => <li><a href={serviceHref(s)} aria-current={!home && hud.mode === 'service' && hud.n === s.n ? 'page' : undefined}><span>{s.n}</span>{s.name}</a></li>)}</ul>
       </nav>
       <div class="menu__foot">
         <a class="btn btn--cian" href={WA_QUOTE} target="_blank" rel="noopener"><Icon n="wa" />WhatsApp {CONTACT.phoneDisplay}</a>

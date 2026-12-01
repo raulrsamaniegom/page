@@ -3,9 +3,12 @@ node_modules/
 dist/
 .astro/
 
-# Fuentes de medios pesadas (no se publican; ver README)
-_original/
-flow/
+# Carpetas de entrega generadas por `npm run deploy`
+/_deploy/
+
+# Fuentes de medios pesadas, solo en la raíz (public/media/flow SÍ se publica)
+/_original/
+/flow/
 
 # Herramientas locales
 .playwright-mcp/

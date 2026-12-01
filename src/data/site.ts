@@ -226,7 +226,7 @@ export const SERVICES: Service[] = [
     short: 'Video corporativo, CGI y motion para pantallas y lanzamientos.',
     titular: 'Imagen en movimiento que llega antes que el producto.',
     desc: 'Videos corporativos y de lanzamiento, animación de marca, cortinillas, contenido para las pantallas del punto de venta y prototipos de interfaz. Para presentar una idea, lanzar un producto o darle vida al anaquel.',
-    count: '9 piezas',
+    count: '10 piezas',
     cover: 'svc/video-ia/cabecera-aje-volt-close-up-pantalla-poster',
     coverAlt: 'Contenido para la pantalla de una cabecera Volt',
     blocks: [
@@ -236,6 +236,7 @@ export const SERVICES: Service[] = [
         lead: 'Cada pieza se reproduce en silencio; activa el sonido cuando quieras escucharla.',
         items: [
           { file: 'cortinilla-actinver-intro', poster: 'cortinilla-actinver-intro-poster', caption: 'Cortinilla de entrada, Actinver', w: 1280, h: 720 },
+          { file: 'dra-evita-alfabetizacion-planificacion-familiar', poster: 'dra-evita-alfabetizacion-planificacion-familiar-poster', caption: 'Alfabetización y planificación familiar, Dra. Evita', w: 720, h: 1280 },
           { file: 'glacial-boveda-de-frescura', poster: 'glacial-boveda-de-frescura-poster', caption: 'La Bóveda de Frescura, Glacial', w: 720, h: 1280 },
           { file: 'barradas-avenida-chapultepec-148', poster: 'barradas-avenida-chapultepec-148-poster', caption: 'Sucursal Avenida Chapultepec 148, Barradas Equipos para Comercios', w: 720, h: 1280 },
           { file: 'timeout-arma-tu-pedido', poster: 'timeout-arma-tu-pedido-poster', caption: 'Pedidos en línea, TimeOut! Bake & Boost', w: 720, h: 1280 },

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SERVICES, serviceHref } from '../data/site';
+---
+<Base title="Página no encontrada · Raúl Samaniego" description="La página que buscas no existe o cambió de dirección." hud={{ mode: 'service', n: '--', name: 'Página no encontrada' }} fixedBase noindex>
+  <section class="nf" data-lamina-name="No encontrada" data-lamina="">
+    <div class="wrap nf__in">
+      <p class="k">Error 404</p>
+      <h1 class="d-xl">Esta página no existe o cambió de dirección.</h1>
+      <p class="lead">No te preocupes: desde aquí puedes volver al inicio o ir directo a cualquiera de los servicios.</p>
+      <div class="nf__acts">
+        <a class="btn btn--cian" href="index.html"><Icon n="left" />Volver al inicio</a>
+        <a class="btn" href="index.html#contacto">Contacto</a>
+      </div>
+      <ul class="nf__list">
+        {SERVICES.map((s) => <li><a href={serviceHref(s)}><span class="k">{s.n}</span>{s.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <style is:inline>
+    .nf{padding-block:calc(var(--hdr) + clamp(40px,8vw,120px)) clamp(48px,8vw,120px)}
+    .nf__in{display:grid;gap:24px;max-width:900px}
+    .nf__acts{display:flex;flex-wrap:wrap;gap:12px}
+    .nf__list{display:grid;margin-top:16px;border-top:1px solid var(--line)}
+    .nf__list a{display:flex;gap:14px;align-items:baseline;min-height:48px;padding-block:13px;border-bottom:1px solid var(--line);color:var(--hueso-2)}
+    .nf__list a:hover{color:var(--cian)}
+    .nf__list .k{color:var(--cian)}
+  </style>
+</Base>

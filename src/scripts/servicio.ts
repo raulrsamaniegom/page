@@ -2,6 +2,17 @@
 import { motion } from './motion';
 
 export default function servicio(root: HTMLElement) {
+  // ---------- Botón flotante «Inicio»: aparece al bajar, se oculta arriba y al final ----------
+  const toHome = document.getElementById('toHome');
+  if (toHome) {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((en) => {
+      en.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      toHome.classList.toggle('is-on', seen.size === 0);
+    });
+    document.querySelectorAll('.sv-hero, .sv-next, .ftr').forEach((el) => io.observe(el));
+  }
+
   // ---------- Del trazo a la obra ----------
   root.querySelectorAll<HTMLElement>('.trazo').forEach((t) => {
     const btns = [...t.querySelectorAll<HTMLButtonElement>('.trazo__ctl button')];

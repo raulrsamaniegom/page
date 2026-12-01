@@ -2,64 +2,82 @@
 
 Portafolio y servicios de Raúl Samaniego, diseñador industrial y productor visual.
 
-Construido con **Astro 5 + TypeScript**, **Three.js** (WebGPURenderer con respaldo WebGL 2), **GSAP** (ScrollTrigger) y **Lenis**, sincronizados en un único `gsap.ticker`. Sitio estático: no necesita servidor de aplicaciones.
+Construido con **Astro 5 + TypeScript**, **Three.js** (WebGPURenderer con respaldo WebGL 2), **GSAP** (ScrollTrigger) y **Lenis**, sincronizados en un único `gsap.ticker`. Es un sitio estático: no necesita servidor de aplicaciones ni base de datos.
 
 ## Requisitos
 
 - Node.js 20 o superior
 - `ffmpeg` en el PATH (solo para regenerar medios con `npm run media`)
 
-## Uso
+## Comandos
 
-```bash
-npm install
-npm run dev       # servidor de desarrollo
-npm run build     # verificación de tipos + compilación a dist/
-npm run preview   # sirve dist/ en http://localhost:4321
-```
+| Comando | Qué hace |
+|---|---|
+| `npm install` | Instala las dependencias. |
+| `npm run dev` | Servidor de desarrollo. |
+| `npm run build` | Verificación de tipos y compilación a `dist/`. |
+| `npm run check` | Comprueba que en `dist/` no falte ningún archivo referenciado, distinguiendo mayúsculas y minúsculas como los servidores Linux. |
+| `npm run preview` | Sirve `dist/` en http://localhost:4321. |
+| `npm run deploy` | Genera las carpetas de entrega en `_deploy/` (ver abajo). Añade `-- --site=https://midominio.com` con el dominio final. |
+| `npm run media` | Regenera `public/media/` a partir de las fuentes `_original/` y `flow/`, que no forman parte del repositorio. |
 
 ## Publicar
 
-| Plataforma | Configuración |
-|---|---|
-| **Vercel** | Importa el repositorio. Framework: Astro. Las redirecciones están en `vercel.json`. |
-| **Cloudflare Pages / Netlify** | Comando `npm run build`, carpeta de salida `dist`. Las redirecciones están en `public/_redirects`. |
-| **GitHub Pages** | En **Settings → Pages → Source**, elige **GitHub Actions**. El flujo `.github/workflows/deploy.yml` compila y publica en cada push a `main`, y ajusta solo la ruta base (`/repositorio/`) y el dominio. |
+### GitHub Pages (pruebas)
 
-En otras plataformas, define las variables `SITE_URL` (p. ej. `https://midominio.com`) y, si se publica en una subcarpeta, `BASE_PATH` al compilar, para que `og:image` use una URL absoluta.
+1. Sube al repositorio el contenido de `_deploy/github/`.
+2. En el repositorio, ve a **Settings → Pages → Build and deployment → Source** y elige **GitHub Actions**.
+3. Cada push a `main` ejecuta `.github/workflows/deploy.yml`. El flujo compila con la ruta del repositorio (por ejemplo `/page/`), comprueba que no falte ningún archivo y publica.
+
+### Hostinger (versión final)
+
+1. Ejecuta `npm run deploy -- --site=https://tudominio.com`.
+2. Sube a `public_html` el contenido de `_deploy/hostinger/public_html/`, o sube `public_html.zip` y extráelo ahí. El paso a paso está en `_deploy/hostinger/LEEME-HOSTINGER.txt`.
+3. El archivo `.htaccess` incluido configura lo siguiente:
+   - redirecciones 301 de las direcciones antiguas;
+   - la página 404;
+   - la compresión, la caché y los tipos AVIF, WebP y WOFF2.
+
+### Otros servicios
+
+En Vercel, Netlify o Cloudflare Pages el comando de compilación es `npm run build` y la carpeta de salida es `dist`. Las redirecciones están en `vercel.json` y `public/_redirects`. Define la variable `SITE_URL` con el dominio para que `og:image` sea una URL absoluta, y `BASE_PATH` si el sitio se publica en una subcarpeta.
 
 ## Estructura
 
 ```
 src/
-  data/site.ts              Contenido: servicios, proyectos, premios, contacto
-  data/media.json           Medidas de cada imagen (generado por scripts/media.mjs)
-  data/logo.ts              Trazados del símbolo (las 3 piezas)
-  layouts/Base.astro        Cabecera, menú, cajetín técnico (HUD) y pie
-  pages/index.astro         Las 6 láminas de la portada
+  data/site.ts                 Contenido: servicios, proyectos, premios, contacto
+  data/media.json              Medidas de cada imagen (generado por scripts/media.mjs)
+  data/logo.ts                 Trazados del símbolo (las 3 piezas)
+  layouts/Base.astro           Cabecera, menú, cajetín técnico (HUD) y pie
+  pages/index.astro            Las 6 láminas de la portada
   pages/servicio-[slug].astro  Las 8 subpáginas
-  scripts/                  core (Lenis + GSAP), hero, escalas, metodo + scene3d, premios, pedestal, servicio
-  styles/critical.css       CSS crítico incrustado en la <head>
-  styles/rest.css           CSS diferido
-  styles/metodo.css, service-hero.css  CSS por sección, incrustado junto a su lámina
+  pages/404.astro              Página no encontrada
+  scripts/                     core (Lenis + GSAP), hero, escalas, metodo + scene3d, premios, pedestal, servicio
+  styles/critical.css          CSS crítico incrustado en la <head>
+  styles/rest.css              CSS diferido
+  styles/metodo.css, service-hero.css   CSS por sección, incrustado junto a su lámina
 public/
-  media/                    Imágenes AVIF/WebP y videos ya optimizados
-  fonts/                    Archivo y JetBrains Mono (woff2)
-scripts/media.mjs           Pipeline de medios
-docs/                       Informe de calidad y prompts de Google Flow
+  media/                       Imágenes AVIF/WebP y videos ya optimizados
+  fonts/                       Archivo y JetBrains Mono (woff2)
+  .htaccess                    Configuración para Hostinger (Apache/LiteSpeed)
+scripts/
+  media.mjs                    Pipeline de medios
+  check-dist.mjs               Verificación de archivos de dist/
+  deploy.mjs                   Carpetas de entrega para GitHub y Hostinger
+.github/workflows/deploy.yml   Publicación automática en GitHub Pages
 ```
-
-## Medios
-
-Los medios optimizados de `public/media/` ya están incluidos, así que el sitio compila sin pasos extra.
-
-`npm run media` los regenera a partir de las fuentes originales (`_original/` y `flow/`). Esas carpetas son pesadas y no forman parte del repositorio; para regenerar, colócalas en la raíz del proyecto.
 
 ## Rendimiento
 
-Aprobado con LCP de 2.43 s en móvil con Slow 3G y 4× CPU, CLS 0.00, INP ≤ 128 ms y Lighthouse 100 / 100 / 100 (accesibilidad, buenas prácticas y SEO). El detalle está en [docs/INFORME-GAUNTLET.md](docs/INFORME-GAUNTLET.md).
+Aprobado con estos resultados:
 
-El LCP con Slow 3G tiene poco margen (~70 ms): mide de nuevo antes de añadir contenido a la `<head>` o al inicio de la portada.
+- LCP de 2.43 s en móvil con Slow 3G y CPU 4×
+- CLS de 0.00
+- INP de 128 ms o menos
+- Lighthouse 100 / 100 / 100 en accesibilidad, buenas prácticas y SEO
+
+El detalle está en `INFORME-GAUNTLET.md` (en el repositorio, `docs/INFORME-GAUNTLET.md`). El LCP con Slow 3G tiene poco margen, unos 70 ms: mide de nuevo antes de añadir contenido a la `<head>` o al inicio de la portada.
 
 ---
 

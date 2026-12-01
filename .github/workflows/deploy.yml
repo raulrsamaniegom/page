@@ -39,6 +39,9 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
+      - name: Comprobar que no falte ningún medio
+        run: node scripts/check-dist.mjs
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

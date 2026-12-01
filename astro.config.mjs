@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// SITE_URL y BASE_PATH se definen al compilar (ver .github/workflows/deploy.yml).
-// En GitHub Pages de proyecto: SITE_URL=https://usuario.github.io y BASE_PATH=/repositorio.
-// En Vercel, Netlify, Cloudflare o un dominio propio se dejan vacíos.
+// SITE_URL y BASE_PATH se definen al compilar (ver scripts/deploy.mjs y .github/workflows/deploy.yml).
+// GitHub Pages de proyecto: SITE_URL=https://usuario.github.io y BASE_PATH=/repositorio.
+// Hostinger o dominio propio: SITE_URL=https://midominio.com y BASE_PATH vacío.
 const SITE_URL = process.env.SITE_URL || undefined;
 const BASE_PATH = process.env.BASE_PATH || '/';
 

@@ -2,7 +2,10 @@
    Subpáginas de servicio
    ========================================================================== */
 .sv-hero { position: relative; padding-top: calc(var(--hdr) + clamp(28px, 5vw, 72px)); }
-.migas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: clamp(18px, 3vw, 32px); }
+.sv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-bottom: clamp(20px, 3vw, 36px); }
+.sv-back svg { width: 16px; height: 16px; }
+.migas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.migas a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
 .migas a:hover { color: var(--cian); }
 .sv-hero h1 { max-width: 16ch; }
 @media (max-width: 599px) { .sv-hero h1 { font-size: min(var(--fs-xxl), 9.4vw); } }
