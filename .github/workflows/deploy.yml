@@ -35,9 +35,26 @@ jobs:
       - name: Compilar
         run: npm run build
         env:
-          # p. ej. https://usuario.github.io y /repositorio; con dominio propio, base_path queda vacío
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Redirigir al dominio principal
+        run: |
+          cat > dist/index.html <<'EOF'
+          <!doctype html>
+          <html lang="es">
+            <head>
+              <meta charset="utf-8">
+              <meta http-equiv="refresh" content="0;url=https://estudiosamaniego.com.mx/">
+              <meta name="robots" content="noindex">
+              <title>Redirigiendo…</title>
+              <script>window.location.replace('https://estudiosamaniego.com.mx/');</script>
+            </head>
+            <body>
+              <p>Redirigiendo al sitio principal…</p>
+            </body>
+          </html>
+          EOF
 
       - name: Comprobar que no falte ningún medio
         run: node scripts/check-dist.mjs
