@@ -243,7 +243,12 @@
 .vid__box video { width: 100%; height: 100%; object-fit: cover; }
 .vid__box--h { aspect-ratio: 16 / 9; }
 .vid__box--v { aspect-ratio: 9 / 16; }
-.vid__snd { position: absolute; left: 10px; bottom: 10px; }
+.vid__snd { position: absolute; left: 10px; bottom: 10px; z-index: 2; }
+.vid__open { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: flex-end; padding: 10px; background: none; border: 0; cursor: zoom-in; }
+.vid__open .vbtn { pointer-events: none; transition: border-color .3s, color .3s; }
+.vid__open:hover .vbtn, .vid__open:focus-visible .vbtn { border-color: var(--cian); color: var(--cian); }
+.vid__open:focus-visible { outline: 2px solid var(--cian); outline-offset: -2px; }
+@media (max-width: 599px) { .vids--v .vid__open .vbtn span, .vids--v .vid__snd span { display: none; } .vids--v .vid__open .vbtn, .vids--v .vid__snd { padding-inline: 10px; } }
 .vid figcaption { display: flex; gap: 12px; font-size: var(--fs-s); color: var(--hueso-2); }
 .vid figcaption .k { color: var(--cian); flex: none; }
 .vid figcaption a { color: inherit; text-decoration: none; }
@@ -263,11 +268,16 @@
 /* Visor */
 .lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(5,6,7,.96); color: var(--hueso); }
 .lb::backdrop { background: rgba(5,6,7,.9); }
-.lb[open] { display: grid; grid-template-rows: auto 1fr auto; }
-.lb__top { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--gut); border-bottom: 1px solid var(--line); }
+.lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+.lb__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px var(--gut); border-bottom: 1px solid var(--line); }
+.lb__top .vbtn { flex: none; }
 .lb__stage { display: grid; place-items: center; min-height: 0; padding: clamp(10px, 2vw, 28px); }
 .lb__stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.lb__nav { display: flex; justify-content: space-between; gap: 12px; padding: 12px var(--gut); border-top: 1px solid var(--line); }
+.lb__nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px var(--gut) max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.lb .vbtn { height: 44px; }
+.lb--v .lb__stage { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.lb__stage video { max-width: 100%; max-height: 100%; width: auto; height: auto; background: #000; }
+.lb__top .k { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 
 /* Botón flotante para volver al inicio (subpáginas) */

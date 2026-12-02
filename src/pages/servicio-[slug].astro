@@ -107,6 +107,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                     <div class:list={['vid__box', g === 1 ? 'vid__box--v' : 'vid__box--h']}>
                       <video muted playsinline loop preload="none" width={v.w} height={v.h}
                         poster={big(`svc/video-ia/${v.poster}`)} data-src={`media/video/servicios/${v.file}.mp4`} aria-label={v.caption}></video>
+                      <button type="button" class="vid__open" aria-label={`Ver en pantalla completa: ${v.caption}`}><span class="vbtn" aria-hidden="true"><Icon n="expand" /><span>Ampliar</span></span></button>
                       <button type="button" class="vbtn vid__snd" aria-pressed="false" aria-label={`Activar sonido: ${v.caption}`}><Icon n="mute" /><span>Sonido</span></button>
                     </div>
                     <figcaption><span class="k">{pad(i + 1 + (g === 1 ? b.items.filter((x) => x.w > x.h).length : 0))}</span><span>{v.caption}</span></figcaption>
@@ -159,6 +160,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <button class="vbtn" type="button" id="lbPrev"><Icon n="left" />Anterior</button>
       <span class="k" id="lbCount"></span>
       <button class="vbtn" type="button" id="lbNext">Siguiente<Icon n="arrow" /></button>
+    </div>
+  </dialog>
+
+  <dialog class="lb lb--v" id="vlb" aria-label="Visor de video">
+    <div class="lb__top"><span class="k" id="vlbCap"></span><button class="vbtn" type="button" id="vlbClose"><Icon n="close" />Cerrar</button></div>
+    <div class="lb__stage"><video id="vlbVideo" controls playsinline preload="none"></video></div>
+    <div class="lb__nav">
+      <button class="vbtn" type="button" id="vlbPrev"><Icon n="left" />Anterior</button>
+      <span class="k" id="vlbCount"></span>
+      <button class="vbtn" type="button" id="vlbNext">Siguiente<Icon n="arrow" /></button>
     </div>
   </dialog>
 </Base>

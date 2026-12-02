@@ -107,5 +107,72 @@ export default function servicio(root: HTMLElement) {
       };
       b.addEventListener('sync', sync);
     });
+
+    // ---------- Visor de video a pantalla completa: con sonido, anterior / siguiente / cerrar ----------
+    const vlb = document.querySelector<HTMLDialogElement>('#vlb');
+    if (vlb) {
+      const pv = vlb.querySelector<HTMLVideoElement>('#vlbVideo')!;
+      const cap = vlb.querySelector<HTMLElement>('#vlbCap')!;
+      const count = vlb.querySelector<HTMLElement>('#vlbCount')!;
+      const prevB = vlb.querySelector<HTMLElement>('#vlbPrev')!;
+      const nextB = vlb.querySelector<HTMLElement>('#vlbNext')!;
+      // Orden de la numeración visible: primero horizontales, luego verticales
+      const order = [...root.querySelectorAll<HTMLVideoElement>('.vids--h .vid video, .vids--v .vid video')];
+      let idx = 0;
+      let opener: HTMLElement | null = null;
+      let resume: HTMLVideoElement[] = [];
+      const show = (i: number) => {
+        idx = (i + order.length) % order.length;
+        const v = order[idx];
+        pv.poster = v.poster;
+        pv.width = v.width; pv.height = v.height;
+        pv.src = v.dataset.src!;
+        pv.muted = false;
+        pv.play().catch(() => {});
+        cap.textContent = v.getAttribute('aria-label') ?? '';
+        count.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(order.length).padStart(2, '0')}`;
+        prevB.hidden = nextB.hidden = order.length < 2;
+      };
+      root.querySelectorAll<HTMLButtonElement>('.vid__open').forEach((b) => b.addEventListener('click', () => {
+        const v = b.parentElement!.querySelector('video')!;
+        opener = b;
+        // Se pausan las piezas de la página mientras el visor está abierto
+        resume = vids.filter((o) => !o.paused);
+        vids.forEach((o) => o.pause());
+        vlb.showModal();
+        (window as any).__lenis?.stop();
+        show(order.indexOf(v));
+      }));
+      vlb.querySelector('#vlbClose')!.addEventListener('click', () => vlb.close());
+      prevB.addEventListener('click', () => show(idx - 1));
+      nextB.addEventListener('click', () => show(idx + 1));
+      vlb.addEventListener('click', (e) => { if (e.target === vlb || (e.target as Element).classList.contains('lb__stage')) vlb.close(); });
+      vlb.addEventListener('keydown', (e) => {
+        if (e.target === pv) return; // en el video, las flechas adelantan o retroceden la reproducción
+        if (e.key === 'ArrowRight') show(idx + 1);
+        if (e.key === 'ArrowLeft') show(idx - 1);
+      });
+      // Deslizar en el celular: fuera de la barra de controles del video
+      let x0 = 0, y0 = 0, ok = false;
+      const stage = vlb.querySelector<HTMLElement>('.lb__stage')!;
+      stage.addEventListener('touchstart', (e) => {
+        const t = e.touches[0], r = pv.getBoundingClientRect();
+        x0 = t.clientX; y0 = t.clientY;
+        ok = e.touches.length === 1 && !(t.clientY > r.bottom - 64 && t.clientY < r.bottom + 8);
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (!ok || order.length < 2) return;
+        const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+      vlb.addEventListener('close', () => {
+        pv.pause();
+        pv.removeAttribute('src');
+        pv.load();
+        (window as any).__lenis?.start();
+        resume.forEach((o) => o.play().catch(() => {}));
+        opener?.focus();
+      });
+    }
   }
 }

@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { gpuTier, motion, saveData } from './motion';
 
 const PHONE = '525566097740';
-const EMAIL = 'raulrsamaniegom@gmail.com';
+const EMAIL = 'contacto@estudiosamaniego.com.mx';
 
 export default function pedestal(root: HTMLElement) {
   // ---- Selector de proyecto ----

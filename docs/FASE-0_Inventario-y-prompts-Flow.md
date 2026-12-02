@@ -23,7 +23,7 @@ Fecha: 30 nov 2026
 | `servicio-retoque-ia.html` | 8 fotomontajes: Mary Kay ×3, Louis Vuitton, L’Oréal, H&M, Eternal Secret, NYX | **08 Visualización Arquitectónica & Compositing** |
 | `assets/css/main.css`, `fonts.css`, `assets/js/main.js` | Sistema “Tinta de plano”, Tríada por scroll, menú, copiar correo | Solo como referencia; se reescriben |
 
-**Datos de contacto verificados en el código:** WhatsApp `+52 55 6609 7740` (`wa.me/525566097740`, con mensajes prellenados para cotizar y para pedir el tabulador) · correo `raulrsamaniegom@gmail.com` · estudio en el Valle de México, cobertura nacional a distancia.
+**Datos de contacto verificados en el código:** WhatsApp `+52 55 6609 7740` (`wa.me/525566097740`, con mensajes prellenados para cotizar y para pedir el tabulador) · correo `contacto@estudiosamaniego.com.mx` · estudio en el Valle de México, cobertura nacional a distancia.
 
 ### 1.2 Activos que se conservan tal cual (se reoptimizan a AVIF/WebP y tamaños responsivos)
 

@@ -1,5 +1,5 @@
 ---
-interface Props { n: 'arrow' | 'wa' | 'play' | 'pause' | 'copy' | 'close' | 'sound' | 'mute' | 'mail' | 'left'; class?: string }
+interface Props { n: 'arrow' | 'wa' | 'play' | 'pause' | 'copy' | 'close' | 'sound' | 'mute' | 'mail' | 'left' | 'expand'; class?: string }
 const { n, class: cls } = Astro.props;
 ---
 <svg class={cls} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -8,6 +8,7 @@ const { n, class: cls } = Astro.props;
   {n === 'play' && <path d="M7 4.5v15l12-7.5z" fill="currentColor" />}
   {n === 'pause' && <path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor" />}
   {n === 'close' && <path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6" />}
+  {n === 'expand' && <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" />}
   {n === 'copy' && <path d="M8 8h11v11H8zM5 16V5h11" fill="none" stroke="currentColor" stroke-width="1.6" />}
   {n === 'mail' && <path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6" />}
   {n === 'sound' && <path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" />}

@@ -4,7 +4,7 @@
 export const YEAR = 2027;
 
 export const CONTACT = {
-  email: 'raulrsamaniegom@gmail.com',
+  email: 'contacto@estudiosamaniego.com.mx',
   phoneDisplay: '55 6609 7740',
   phoneIntl: '525566097740',
   studio: 'Valle de México',

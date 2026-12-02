@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, '_deploy');
-const site = (process.argv.find((a) => a.startsWith('--site=')) || '').slice(7).replace(/\/$/, '');
+const site = ((process.argv.find((a) => a.startsWith('--site=')) || '').slice(7) || 'https://estudiosamaniego.com.mx').replace(/\/$/, '');
 const win = process.platform === 'win32';
 
 const run = (cmd, args, env = {}) => {
@@ -53,15 +53,29 @@ rmSync(join(PH, '_redirects'), { force: true }); // Hostinger usa .htaccess
 // ZIP del contenido de public_html (no de la carpeta), para "Extraer" directamente en public_html
 const zip = join(HO, 'public_html.zip');
 const z = win
-  ? spawnSync(join(process.env.SystemRoot || 'C:\Windows', 'System32', 'tar.exe'), ['-a', '-c', '-f', zip, '.'], { cwd: PH, stdio: 'inherit' })
+  ? spawnSync(join(process.env.SystemRoot || 'C:/Windows', 'System32', 'tar.exe'), ['-a', '-c', '-f', zip, '.'], { cwd: PH, stdio: 'inherit' })
   : spawnSync('zip', ['-r', '-q', zip, '.'], { cwd: PH, stdio: 'inherit' });
 if (z.status !== 0) console.warn('No se pudo crear el ZIP; sube el contenido de public_html directamente.');
+
+// ZIP del código fuente para "Aplicación web Node.js" de Hostinger (package.json en la raíz;
+// Hostinger instala, ejecuta "npm run build" y publica la carpeta dist)
+const zipNode = join(HO, 'codigo-nodejs.zip');
+const zn = win
+  ? spawnSync(join(process.env.SystemRoot || 'C:/Windows', 'System32', 'tar.exe'), ['-a', '-c', '-f', zipNode, '--exclude=.git', '--exclude=docs', '.'], { cwd: GH, stdio: 'inherit' })
+  : spawnSync('zip', ['-r', '-q', zipNode, '.', '-x', '.git/*', 'docs/*'], { cwd: GH, stdio: 'inherit' });
+if (zn.status !== 0) console.warn('No se pudo crear codigo-nodejs.zip.');
 
 writeFileSync(join(HO, 'LEEME-HOSTINGER.txt'), `RAÚL SAMANIEGO · SITIO WEB 2027 · CÓMO PUBLICAR EN HOSTINGER
 ================================================================
 
 El sitio ya está compilado: no necesitas Node.js ni instalar nada en Hostinger.
 Dominio usado para las vistas previas en redes: ${site || '(ninguno; ejecuta  npm run deploy -- --site=https://tudominio.com)'}
+
+SI HOSTINGER PIDE "SUBE LOS ARCHIVOS DE LA APP" (Aplicación web Node.js)
+ Sube codigo-nodejs.zip (no public_html.zip). Configuración de compilación:
+   Framework: Astro · Node.js: 22 · Comando de compilación: npm run build
+   Carpeta de salida: dist · Instalación: npm install
+ En esta modalidad el archivo .htaccess no se usa.
 
 OPCIÓN A · Administrador de archivos (la más sencilla)
  1. Entra a hPanel → Sitios web → Administrar → Administrador de archivos.
@@ -86,3 +100,4 @@ IMPORTANTE
 `);
 console.log(`✔ Hostinger: ${PH} (${mb(size(PH))})`);
 if (existsSync(zip)) console.log(`✔ ZIP: ${zip} (${mb(statSync(zip).size)})`);
+if (existsSync(zipNode)) console.log(`✔ ZIP Node.js: ${zipNode} (${mb(statSync(zipNode).size)})`);
